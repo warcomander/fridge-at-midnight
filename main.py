@@ -33,6 +33,8 @@ def check_line(line: str) -> str:
         raise ValueError(f"entry must be 1..{MAX_CHARS} characters")
     if not line.strip():
         raise ValueError("entry must not be only white space")
+    if line.count(".") != 1 or not line.endswith("."):
+        raise ValueError("entry must be exactly one sentence")
     return line
 
 
